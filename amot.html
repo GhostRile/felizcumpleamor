@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños, Amor Mío! 💕 Chiikawa Special</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff5f6;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmRjZTMiIGZpbGwtb3BhY2l0eT0iMC41Ij48cGF0aCBkPSJNMDAgaDB2NDBoLTBWMHptMjAgMjBoMjB2MjBIMjBWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=');
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255, 182, 193, 0.6);
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            border: 5px solid #ffe3e8;
+            backdrop-filter: blur(5px);
+            animation: containerEntry 1s ease-out;
+        }
+
+        @keyframes containerEntry {
+            from { opacity: 0; transform: scale(0.8) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: #ff6b8b;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px #ffebf0, 0 0 10px rgba(255, 107, 139, 0.3);
+        }
+
+        /* Contenedor especial para la imagen o gif */
+        .image-wrapper {
+            width: 100%;
+            max-width: 220px;
+            min-height: 200px; /* Asegura el espacio visible mientras carga */
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff0f2; /* Fondo rosa suave por si tarda en cargar */
+            border-radius: 20px;
+            border: 3px dashed #ffb6c1;
+            overflow: hidden;
+            /* SE CAMBIÓ LA ANIMACIÓN AQUÍ PARA HACERLA MÁS ALEGRE */
+            animation: joyfulFloat 1.5s ease-in-out infinite; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .chiikawa-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* NUEVA ANIMACIÓN MÁS ALEGRE */
+        @keyframes joyfulFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-15px) rotate(-5deg) scale(1.05); }
+            50% { transform: translateY(-5px) rotate(0deg) scale(1.1); }
+            75% { transform: translateY(-15px) rotate(5deg) scale(1.05); }
+        }
+
+        .sub-text {
+            color: #666;
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-magic {
+            background-color: #ff8fa3;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 143, 163, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-magic:hover {
+            background-color: #ff6b8b;
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 139, 0.6);
+        }
+
+        .love-letter {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #fff9f0;
+            border-radius: 20px;
+            border: 3px dashed #ffd166;
+            text-align: left;
+            animation: fadeInLetter 1.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeInLetter {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .love-letter p {
+            color: #444;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .love-letter sign {
+            display: block;
+            text-align: right;
+            font-family: 'Fredoka', sans-serif;
+            color: #ff6b8b;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+
+        .floating-element {
+            position: fixed;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: floatUp ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="floating-container"></div>
+
+    <div class="container">
+        <h1>¡Feliz Cumpleaños, Amor Mío! 💖</h1>
+        
+        <!-- CONTENEDOR DE LA IMAGEN -->
+        <div class="image-wrapper">
+            <!-- AQUÍ PONES TU IMAGEN -->
+            <img src="chiikawa.jpg" alt="Chiikawa Cumpleaños" class="chiikawa-img">
+        </div>
+
+        <p class="sub-text">Hoy el mundo celebra que naciste tú, la persona más maravillosa. Chiikawa y sus amigos te tienen una sorpresa muy especial... ✨</p>
+        
+        <button class="btn-magic" id="magicBtn">Presiona aquí, mi vida 🎁💖</button>
+
+        <div class="love-letter" id="loveLetter">
+            <p><strong>¡Feliz cumpleaños, mi cielito hermoso!</strong> 🎉🎂</p>
+            <p>Hoy quiero recordarte lo muchísimo que te amo y lo feliz que me hace compartir la vida a tu lado. Eres mi persona favorita en todo el universo, la que llena mis días de alegría, ternura y sonrisas gigantes (¡justo como los abrazos de Chiikawa!).</p>
+            <p>Gracias por ser un ser humano tan increíble, por tu paciencia, tu apoyo y por todo el amor que me das día con día. Deseo de todo corazón que este nuevo año esté lleno de metas cumplidas, risas y muchísima felicidad. ¡Te mereces el mundo entero!</p>
+            <p>Que pases un día maravilloso. ¡A celebrar en grande! 🥳✨</p>
+            <sign>Te amo con todo mi corazón siempre ❤️</sign>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const btn = document.getElementById('magicBtn');
+        const letter = document.getElementById('loveLetter');
+        const floatingContainer = document.getElementById('floating-container');
+
+        function createFloatingElements() {
+            const elements = ['🎈', '💖', '💝', '💕', '✨', '☁️'];
+            const numberOfElements = 50;
+
+            for (let i = 0; i < numberOfElements; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-element';
+                el.innerText = elements[Math.floor(Math.random() * elements.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                const duration = Math.random() * 10 + 7 + 's';
+                const delay = Math.random() * 15 + 's';
+                el.style.animationDuration = duration;
+                el.style.animationDelay = delay;
+                floatingContainer.appendChild(el);
+            }
+        }
+
+        createFloatingElements();
+
+        btn.addEventListener('click', () => {
+            letter.style.display = 'block';
+            setTimeout(() => {
+                letter.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              
+              confetti(Object.assign({}, defaults, { 
+                particleCount, 
+                origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                colors: ['#ffb6c1', '#ffd166', '#4cc9f0', '#ffffff']
+              }));
+              confetti(Object.assign({}, defaults, { 
+                particleCount, 
+                origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                colors: ['#ffb6c1', '#ffd166', '#4cc9f0', '#ffffff']
+              }));
+
+              confetti(Object.assign({}, defaults, {
+                  particleCount: 15,
+                  origin: { x: randomInRange(0.4, 0.6), y: randomInRange(0.4, 0.6) },
+                  colors: ['#ff1694', '#ff6b8b'],
+                  spread: 100,
+                  gravity: 0.8
+              }));
+
+            }, 250);
+            
+            btn.innerText = "¡Eres lo mejor que me ha pasado! ✨";
+            btn.style.backgroundColor = "#ff6b8b";
+            btn.disabled = true; 
+        });
+    </script>
+</body>
+</html>
